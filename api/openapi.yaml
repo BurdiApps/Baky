@@ -1,0 +1,38 @@
+# openapi.yaml is needed for API documentation and specification
+
+openapi: 3.0.3
+
+info:
+  title: Baky REST API
+  version: 0.1.0
+  description: Local-first personal history management API.
+
+servers:
+  - url: http://127.0.0.1:8420
+
+paths:
+  /api/v1/health:
+    get:
+      tags:
+        - System
+      summary: Check API health
+      description: Verifies that the Baky API is running.
+      operationId: getHealth
+
+      responses:
+        '200':
+          description: API is running successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - message
+                  - status
+                properties:
+                  message:
+                    type: string
+                    example: BakyAPI is running
+                  status:
+                    type: string
+                    example: ok

@@ -1,0 +1,31 @@
+# CMake build directories
+build/
+cmake-build-*/
+
+# Compiled binaries
+*.o
+*.out
+*.exe
+
+# macOS
+.DS_Store
+
+# VS Code local settings
+.vscode/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local databases and backups
+data/
+backups/
+
+# Database credentials
+*.pem
+*.key
+
+# Frontend dependencies (later)
+node_modules/
+dist/
