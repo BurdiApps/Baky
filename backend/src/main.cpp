@@ -9,23 +9,20 @@
 // ======================================================
 
 #include "crow.h"
+#include "api/HealthRoutes.hpp"
 
 int main()
 {
+    // create Crow application
     crow::SimpleApp app;
 
-    CROW_ROUTE(app, "/api/v1/health")
-    ([](){
-        crow::json::wvalue response;
+    // register our health endpoint
+    registerHealthRoutes(app);
 
-        response["status"] = "ok";
-        response["message"] = "BakyAPI is running";
-
-        return response;
-    });
-
-    // Run the server on localhost:8420
+    // run the server on localhost:8420
     app.bindaddr("127.0.0.1")
-    .port(8420)
-    .run();
+        .port(8420)
+        .run();
+
+    return 0;
 }
